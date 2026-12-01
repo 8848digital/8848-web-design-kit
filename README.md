@@ -93,6 +93,30 @@ Give designers the [starter prompts](plugins/design-to-web/skills/design-to-web/
 2. **Build** (developer, Claude Code in the monorepo): send the "Build the code" prompt with the canvas link (or a `design/<site>/` snapshot). Claude lists any packages and environment variables for you to set up yourself, builds the same layers with the same names, and runs type-check, lint and Prettier.
 3. **Launch**: send the "Prepare launch" prompt for metadata, structured data, sitemap, robots, `llms.txt`, icons, redirects, analytics and a Lighthouse pass.
 
+## Using it in Claude Design (designers)
+
+Once the setup above is done:
+
+1. **Start a chat** in the shared claude.ai Project (or any chat, if the skill is uploaded for you).
+2. **Send the "New website" [starter prompt](plugins/design-to-web/skills/design-to-web/claude-design/starter-prompts.md)** with your product and page list filled in. For a single page, use the "One new page" prompt.
+3. **Answer Claude's questions** (sitemap, page types), then **check the plan** it shows: every token group, atom, molecule, UI component, section and page by name, plus each page's SEO title and description. Reply **yes**, or ask for changes.
+4. **Watch the canvas being built** bottom-up, each layer with its own `Kit-` board:
+   Foundations → Atoms → Molecules → UI Components → Sections → Pages.
+5. **Review it on the canvas:**
+   - switch layers from the **pages menu** (top left);
+   - look at each **Kit board** to see every component and variant at once;
+   - press **Play** on interactive boards (forms, menus) to try them.
+6. **Ask for changes** in the canvas **Chat** (top right) or with **comments** on a board. Change components, not pages:
+   - *"Make the primary button a rounded pill"*: changes it everywhere;
+   - *"On Pricing only, hide the button in the FAQ section"*: changes one page;
+   - *"Add a Testimonials section to the system, then use it on Home"*.
+   Don't draw loose shapes or text on a page board: the code can't follow those.
+7. **Check it** with the "Check a canvas" prompt: Claude confirms all six layers and their Kit boards are there, pages hold only sections and no raw colours or sizes slipped in, then fixes anything off.
+8. **Approve:** say **"The design is final."**
+9. **Hand over:** share the canvas link with the developer (Share menu; canvases are private by default). Claude Code builds the React site from that link.
+
+The full walkthrough, with a done checklist, is in [setup guide 1](plugins/design-to-web/skills/design-to-web/setup/1-design-in-claude-design.md).
+
 ## Updating
 
 1. Edit the skill under `plugins/<plugin>/skills/<plugin>/`.
