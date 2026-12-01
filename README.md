@@ -119,9 +119,48 @@ The full walkthrough, with a done checklist, is in [setup guide 1](plugins/desig
 
 ## Updating
 
-1. Edit the skill under `plugins/<plugin>/skills/<plugin>/`.
-2. Bump `version` in `plugins/<plugin>/.claude-plugin/plugin.json` and in `.claude-plugin/marketplace.json`.
-3. Open a PR. Once merged, Claude Code users get the new version when their marketplace refreshes (`/plugin marketplace update 8848-web-design-kit`). Re-run `scripts/zip-skill.sh` and re-upload for claude.ai.
+There are two sides: **maintainers** change the skill, and **users** pull in the new version.
+
+### Maintainers: changing the skill
+
+1. **Branch from `master`**, for example `docs/<what>` or `feat/<what>`.
+2. **Edit the files** in `plugins/design-to-web/skills/design-to-web/`:
+   - `SKILL.md` for the workflow and rules;
+   - `references/` for the detail Claude reads at each step;
+   - `claude-design/` for the designer README and starter prompts;
+   - `setup/` for the step-by-step guides.
+
+   The hook and its template live in `plugins/design-to-web/hooks/`, `scripts/` and `templates/`.
+3. **Bump the version** in both `plugins/design-to-web/.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json` (the plugin entry and the marketplace version). Claude Code only offers an update when the version changes.
+   - **Patch** (0.2.**1** → 0.2.**2**): wording fixes, clarifications.
+   - **Minor** (0.**2** → 0.**3**): new rules, new references, new steps.
+   - **Major** (**0** → **1**): renames or changes that need users to reinstall.
+
+   Changes to the root `README.md` alone don't need a bump.
+4. **Check before the PR:** the JSON files parse, the relative links between Markdown files resolve, and if you touched the hook, run `scripts/ensure-design-folder.sh` against a test folder.
+5. **Open a PR** into `master` describing the change in plain words, and merge after review.
+
+### Users: getting the new version
+
+**Developers (Claude Code):** in terminal Claude Code, run:
+
+```text
+/plugin marketplace update 8848-web-design-kit
+/reload-plugins
+```
+
+Then start a new session (terminal or desktop app). `/plugin` → **Installed** shows the new version.
+
+- If the plugin was **renamed**, update can't find the old name: uninstall the old one and install the new one.
+- If "1 error during load" appears, open `/plugin` → **Errors** to see which plugin or server it is.
+
+**Designers (claude.ai):**
+
+- If `claude-design/README.md` changed, paste the new version into the shared Project's instructions, and into the design system's README if you use that.
+- If you uploaded the skill as a zip, run `scripts/zip-skill.sh` and upload the new `dist/design-to-web.zip` in claude.ai.
+- If `claude-design/starter-prompts.md` changed, share the new prompts with the team.
+
+**Projects that enable it for the team** (through `templates/settings.json`) get the new version automatically. Each person still runs the update and reload above, or restarts Claude Code.
 
 ## Repository layout
 
