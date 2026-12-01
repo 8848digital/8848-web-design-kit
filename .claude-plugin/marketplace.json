@@ -4,13 +4,13 @@
     "name": "8848 Digital"
   },
   "description": "Claude skills for designing websites in Claude Design and building them as React / Next.js sites, system-first.",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "plugins": [
     {
       "name": "design-to-web",
       "source": "./plugins/design-to-web",
       "description": "Design any website in Claude Design system-first (Foundations → Atoms → Molecules → UI Components → Sections → Pages, each with a Kit board), then build the approved design as React components in the 8848 web monorepo with the same names, and prepare it for launch (SEO, sitemap, llms.txt, env).",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "author": {
         "name": "8848 Digital"
       },

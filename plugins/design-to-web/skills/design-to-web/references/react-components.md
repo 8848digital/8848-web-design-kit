@@ -5,6 +5,7 @@ How the approved Claude Design system becomes React code in **8848-web-fe-monore
 This file decides **what** to build and **in what order**. **How** to write each component is the dev kit's job: load the `agentic-dev-kit:web-component` skill for every component and `agentic-dev-kit:design-system-setup` for tokens. Their rules apply in full, with one change: the design source is a **Claude Design artboard**, not a Figma node (see "Design source" below).
 
 ## Before you start
+- Read [`monorepo-structure.md`](monorepo-structure.md): where each layer goes, and which folders (`apps/native`, `packages/ui-native`, the offline and store wiring) to leave alone.
 - Read the monorepo's root `CLAUDE.md` and `apps/web/CLAUDE.md` if they exist; they override this file.
 - **Project mode** (declared at the top of `apps/web/CLAUDE.md`):
   - `web-only` (a marketing website with no app twin): Server Components by default; `"use client"` only on interactive components (menus, tabs, accordions, forms, sliders).
