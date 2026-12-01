@@ -33,16 +33,49 @@ Inside the skill:
 
 ### Developers: Claude Code
 
-**One person**, in Claude Code:
+The repo is private: you need read access to `8848digital/8848-web-design-kit` on GitHub.
 
-```text
-/plugin marketplace add 8848digital/8848-web-design-kit
-/plugin install design-system-first@8848-web-design-kit
-```
+**Install for yourself** (one time). The `/plugin` screens only open in terminal Claude Code, not in the desktop app's message box, but once installed the plugin works in both.
 
-**A whole project** (recommended for the monorepo): copy [`templates/settings.json`](templates/settings.json) into the project's `.claude/settings.json` and commit it. Everyone who opens the project gets the skill. The repo is private, so each person needs read access to it on GitHub.
+1. **Install terminal Claude Code** (skip if `claude --version` already works):
+   ```bash
+   curl -fsSL https://claude.ai/install.sh | bash
+   ```
+   Then open a new terminal so the `claude` command is found.
+2. **Check GitHub access:**
+   ```bash
+   gh auth status
+   ```
+   If you're not signed in, run `gh auth login`.
+3. **Start Claude Code in your project** and sign in with your claude.ai account if asked:
+   ```bash
+   cd ~/8848-web-fe-monorepo && claude
+   ```
+   If it asks about other things on first start (for example a project MCP server), answer those as you normally would; they're unrelated.
+4. **Add the marketplace and install the plugin**, inside Claude Code:
+   ```text
+   /plugin marketplace add 8848digital/8848-web-design-kit
+   /plugin install design-system-first@8848-web-design-kit
+   ```
+   Pick a scope when asked:
+   | Scope | Who | Where |
+   | --- | --- | --- |
+   | **User** | only you | every project |
+   | **Local** | only you | this project only (nothing committed) |
+   | **Project** | everyone on the repo | this project (writes `.claude/settings.json`, which you commit) |
+5. **Reload and check:**
+   ```text
+   /reload-plugins
+   ```
+   Then open `/plugin` → **Installed**, or start a new session (terminal or desktop app) and ask *"which skills do you have?"*. You should see `design-system-first`.
+
+**For a whole project instead** (recommended for the monorepo, like agentic-dev-kit): copy [`templates/settings.json`](templates/settings.json) into the project's `.claude/settings.json` and commit it. Everyone who opens the project gets the plugin after trusting it once.
+
+**First session in the monorepo:** the plugin creates `design/README.md` at the project root if it's missing, the folder where exported Claude Design canvases are saved (`design/<site>/project/…`). It only does this in projects that have `apps/web` and `packages/ui-web`, and never overwrites an existing file. Commit it once.
 
 For the 8848 web monorepo, also copy [`templates/apps-web-CLAUDE.md`](templates/apps-web-CLAUDE.md) to `apps/web/CLAUDE.md` and set the project mode at the top. Then follow [setup guide 2](plugins/design-system-first/skills/design-system-first/setup/2-design-to-react-website.md).
+
+**Updating:** after a new version is merged, run `/plugin marketplace update 8848-web-design-kit` in Claude Code, then `/reload-plugins`.
 
 ### Designers: Claude Design on claude.ai
 
@@ -73,6 +106,9 @@ Give designers the [starter prompts](plugins/design-system-first/skills/design-s
 plugins/design-system-first/
   .claude-plugin/plugin.json              plugin name, version, description
   skills/design-system-first/             the skill (SKILL.md, references, guides, prompts)
+  hooks/hooks.json                        session-start hook: creates design/README.md when missing
+  scripts/ensure-design-folder.sh         what that hook runs
+  templates/design-README.md              the README it creates
 templates/
   settings.json                           enables the plugin in a project
   apps-web-CLAUDE.md                      project-mode template for the monorepo's web app

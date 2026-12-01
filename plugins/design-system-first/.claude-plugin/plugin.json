@@ -1,6 +1,6 @@
 {
   "name": "design-system-first",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Design any website in Claude Design system-first, then build the approved design as React / Next.js components with the same names, and prepare it for launch.",
   "author": {
     "name": "8848 Digital"
