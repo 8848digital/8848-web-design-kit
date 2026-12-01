@@ -24,6 +24,7 @@ Load these references when the step needs them (not all at once):
 | [`references/component-inventory.md`](references/component-inventory.md) | Steps 2–5: the standard atoms, molecules, UI components and sections, with their props |
 | [`references/build-manifest.md`](references/build-manifest.md) | Step 2: the manifest format that drives AI generation |
 | [`references/claude-design-mechanics.md`](references/claude-design-mechanics.md) | Steps 3–7: how components, imports, props and kit boards work on a canvas |
+| [`references/monorepo-structure.md`](references/monorepo-structure.md) | Steps 8–9, **read first**: where every layer and file goes in the monorepo, and which folders to leave alone |
 | [`references/react-components.md`](references/react-components.md) | Step 8: building the React side in 8848-web-fe-monorepo |
 | [`references/launch.md`](references/launch.md) | Step 9: SEO metadata, structured data, sitemap, robots, llms.txt, social images, 404/redirects, UTM, analytics, performance |
 | [`references/8848-design-system.md`](references/8848-design-system.md) | Any site built on the 8848 Digital design system: its components, token map and known issues |
@@ -90,7 +91,7 @@ One canvas page per layer, then one per sitemap group:
 `Foundations` · `Atoms` · `Molecules` · `UI Components` · `Sections` · then `Pages – <Group>` for each group. Kit boards come first on their layer page. Details: [`claude-design-mechanics.md`](references/claude-design-mechanics.md#canvas-layout).
 
 ### Step 8: React components (8848-web-fe-monorepo)
-**Only after the user says the design is final.** Show the canvas, wait for the approval, then start the code. Read the design from the canvas link (its `.dc.html` boards, `canvas.json` and token files), or from a snapshot in `design/<site>/project/` when the link can't be read (found by itself when no link is given; the root `design/` folder and its README are created by the plugin when missing): see [Reading the design](references/react-components.md#reading-the-design). Then build the code in the same layers and order, following [`react-components.md`](references/react-components.md):
+**Only after the user says the design is final.** Show the canvas, wait for the approval, then start the code. First read [`monorepo-structure.md`](references/monorepo-structure.md) and check the real folders, so every file lands in the right place. Read the design from the canvas link (its `.dc.html` boards, `canvas.json` and token files), or from a snapshot in `design/<site>/project/` when the link can't be read (found by itself when no link is given; the root `design/` folder and its README are created by the plugin when missing): see [Reading the design](references/react-components.md#reading-the-design). Then build the code in the same layers and order, following [`react-components.md`](references/react-components.md):
 1. Tokens → `packages/core/src/tokens/index.ts` (via the dev kit's `design-system-setup` skill).
 2. Shared item types → `packages/core/src/types/`.
 3. Atoms, molecules, UI components, sections → `packages/ui-web/src/components/<Name>/`, one at a time from their Kit boards (via the dev kit's `web-component` skill), stamped `// design: <artboard link>`.

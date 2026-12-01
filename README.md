@@ -23,7 +23,7 @@ Inside the skill:
 | Path | For |
 | --- | --- |
 | `SKILL.md` | The workflow Claude follows: rules, the six layers, Steps 1–9 (brief → plan → build → approval → code → launch) |
-| `references/` | Detail Claude reads only when a step needs it: naming, component inventory, build plan, canvas rules, React build, launch & SEO, the 8848 Digital design system |
+| `references/` | Detail Claude reads only when a step needs it: naming, component inventory, build plan, canvas rules, monorepo structure, React build, launch & SEO, the 8848 Digital design system |
 | `claude-design/README.md` | A design-only version to paste into a Claude Design design system's README or a shared claude.ai Project |
 | `claude-design/starter-prompts.md` | Copy-paste requests for designers and developers |
 | `setup/1-design-in-claude-design.md` | Step-by-step guide: designing a website in Claude Design |
