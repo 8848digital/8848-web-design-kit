@@ -1,2 +1,82 @@
-# claude-design-to-web
-Claude skills to develop website using claude design
+# 8848 Web Design Kit
+
+Claude skills for designing websites in **Claude Design** and turning the approved design into a **React / Next.js** website, built **system-first**.
+
+Every site is built in the same six layers, first on the Claude Design canvas and then in code, with the same names on both sides:
+
+```
+Foundations → Atoms → Molecules → UI Components → Sections → Pages
+ (tokens)     Button    FormField    LeadForm       Header      Home
+                        FeatureCard  NavMenu        Contact     Pricing
+```
+
+Pages are only ever made of sections, sections of UI components and molecules, and so on down to the design tokens. Change a token or a component once and every page that uses it follows, in the design and in the code.
+
+## What's inside
+
+| Plugin | What it does |
+| --- | --- |
+| [`design-system-first`](plugins/design-system-first/skills/design-system-first/SKILL.md) | Designs any website in Claude Design system-first (each layer with its own `Kit-` showcase board), waits for the design to be approved, then builds it as React components in the 8848 web monorepo and prepares it for launch (SEO, sitemap, `llms.txt`, environment variables). |
+
+Inside the skill:
+
+| Path | For |
+| --- | --- |
+| `SKILL.md` | The workflow Claude follows: rules, the six layers, Steps 1–9 (brief → plan → build → approval → code → launch) |
+| `references/` | Detail Claude reads only when a step needs it: naming, component inventory, build plan, canvas rules, React build, launch & SEO, the 8848 Digital design system |
+| `claude-design/README.md` | A design-only version to paste into a Claude Design design system's README or a shared claude.ai Project |
+| `claude-design/starter-prompts.md` | Copy-paste requests for designers and developers |
+| `setup/1-design-in-claude-design.md` | Step-by-step guide: designing a website in Claude Design |
+| `setup/2-design-to-react-website.md` | Step-by-step guide: turning the approved design into the React website |
+
+## Setup
+
+### Developers: Claude Code
+
+**One person**, in Claude Code:
+
+```text
+/plugin marketplace add 8848digital/8848-web-design-kit
+/plugin install design-system-first@8848-web-design-kit
+```
+
+**A whole project** (recommended for the monorepo): copy [`templates/settings.json`](templates/settings.json) into the project's `.claude/settings.json` and commit it. Everyone who opens the project gets the skill. The repo is private, so each person needs read access to it on GitHub.
+
+For the 8848 web monorepo, also copy [`templates/apps-web-CLAUDE.md`](templates/apps-web-CLAUDE.md) to `apps/web/CLAUDE.md` and set the project mode at the top. Then follow [setup guide 2](plugins/design-system-first/skills/design-system-first/setup/2-design-to-react-website.md).
+
+### Designers: Claude Design on claude.ai
+
+Pick what your claude.ai plan allows. Details are in [setup guide 1](plugins/design-system-first/skills/design-system-first/setup/1-design-in-claude-design.md).
+
+1. **Shared Project (Team / Enterprise):** create a claude.ai Project, paste [`claude-design/README.md`](plugins/design-system-first/skills/design-system-first/claude-design/README.md) into its instructions, and share it with the designers. Every chat in the Project follows it.
+2. **Design system README:** paste the same file into the design system's README and have an admin set that design system as the organization default.
+3. **Upload the skill:** run `scripts/zip-skill.sh` to create `dist/design-system-first.zip`, then upload it in claude.ai (for yourself, or org-wide by an admin).
+
+Give designers the [starter prompts](plugins/design-system-first/skills/design-system-first/claude-design/starter-prompts.md).
+
+## How it's used
+
+1. **Design** (designer, claude.ai): send the "New website" starter prompt, approve the plan, review the canvas layer by layer, and say **"The design is final."**
+2. **Build** (developer, Claude Code in the monorepo): send the "Build the code" prompt with the canvas link (or a `design/<site>/` snapshot). Claude lists any packages and environment variables for you to set up yourself, builds the same layers with the same names, and runs type-check, lint and Prettier.
+3. **Launch**: send the "Prepare launch" prompt for metadata, structured data, sitemap, robots, `llms.txt`, icons, redirects, analytics and a Lighthouse pass.
+
+## Updating
+
+1. Edit the skill under `plugins/<plugin>/skills/<plugin>/`.
+2. Bump `version` in `plugins/<plugin>/.claude-plugin/plugin.json` and in `.claude-plugin/marketplace.json`.
+3. Open a PR. Once merged, Claude Code users get the new version when their marketplace refreshes (`/plugin marketplace update 8848-web-design-kit`). Re-run `scripts/zip-skill.sh` and re-upload for claude.ai.
+
+## Repository layout
+
+```
+.claude-plugin/marketplace.json          marketplace: lists the plugins in this repo
+plugins/design-system-first/
+  .claude-plugin/plugin.json              plugin name, version, description
+  skills/design-system-first/             the skill (SKILL.md, references, guides, prompts)
+templates/
+  settings.json                           enables the plugin in a project
+  apps-web-CLAUDE.md                      project-mode template for the monorepo's web app
+scripts/zip-skill.sh                      packages a skill for claude.ai upload
+```
+
+New skills go in as new plugins under `plugins/<name>/`, plus an entry in `marketplace.json`.
