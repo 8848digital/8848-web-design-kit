@@ -7,7 +7,7 @@ For designers and design leads. The result is an approved Claude Design canvas b
 1. **Design system README:** put [`../claude-design/README.md`](../claude-design/README.md) into the 8848 Digital Design System's README. The org admin then marks that design system as the **org default**, so every new canvas uses its tokens, components and rules.
    *The 8848 Digital Design System is owned by another organization: its owner has to make this change.*
 2. **Shared Project:** create a claude.ai Project (e.g. "8848 Website Design"), paste the same README into its **instructions**, and share it with the designers. Project instructions apply to every chat in the Project. *(Shared Projects need a Team or Enterprise plan.)*
-3. **Org-wide skill (optional):** if your plan and admin allow it, add the `design-system-first` skill for the whole org.
+3. **Org-wide skill (optional):** if your plan and admin allow it, add the `design-to-web` skill for the whole org.
 4. **Starter prompts:** share [`../claude-design/starter-prompts.md`](../claude-design/starter-prompts.md) with the team.
 5. **Test once:** in a fresh chat inside the Project, send only *"Design a website for <test product>"* and check that the canvas comes out with all six layers and their Kit boards. Tighten the README wording if it drifts.
 

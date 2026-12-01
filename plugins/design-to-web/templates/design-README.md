@@ -1,6 +1,6 @@
 # design/
 
-Snapshots of approved **Claude Design** canvases, used to build the website when Claude Code can't read the canvas straight from its link. The `design-system-first` skill (plugin `design-system-first@8848-web-design-kit`) reads this folder.
+Snapshots of approved **Claude Design** canvases, used to build the website when Claude Code can't read the canvas straight from its link. The `design-to-web` skill (plugin `design-to-web@8848-web-design-kit`) reads this folder.
 
 ## Layout
 

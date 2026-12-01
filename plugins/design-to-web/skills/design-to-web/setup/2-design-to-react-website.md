@@ -9,7 +9,7 @@ For developers. Starts only after the designer has said **"The design is final."
    ```json
    {
      "extraKnownMarketplaces": { "8848-web-design-kit": { "source": { "source": "github", "repo": "8848digital/8848-web-design-kit" } } },
-     "enabledPlugins": { "design-system-first@8848-web-design-kit": true }
+     "enabledPlugins": { "design-to-web@8848-web-design-kit": true }
    }
    ```
 3. **Project mode:** create `apps/web/CLAUDE.md` declaring the mode at the top (`web-only` for the marketing site, `web+native` if a native twin is planned).

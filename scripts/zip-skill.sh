@@ -3,7 +3,7 @@
 # or org-wide by an admin). Usage: scripts/zip-skill.sh [skill-name]
 set -euo pipefail
 
-skill="${1:-design-system-first}"
+skill="${1:-design-to-web}"
 root="$(cd "$(dirname "$0")/.." && pwd)"
 src="$root/plugins/$skill/skills/$skill"
 out="$root/dist/$skill.zip"

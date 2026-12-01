@@ -79,7 +79,7 @@ The design is final.
 
 ```text
 Build the code for this approved design: <canvas link>.
-Follow the design-system-first skill: tokens, item types, atoms, molecules,
+Follow the design-to-web skill: tokens, item types, atoms, molecules,
 UI components, sections, then page datasets and pages, with the same names.
 Tell me which packages I need to install before you start; I'll install them myself.
 ```
@@ -88,7 +88,7 @@ Tell me which packages I need to install before you start; I'll install them mys
 
 ```text
 Prepare <page / the whole site> for launch, following the launch reference of the
-design-system-first skill: page meta in the registry, metadata, JSON-LD, sitemap, robots,
+design-to-web skill: page meta in the registry, metadata, JSON-LD, sitemap, robots,
 llms.txt, social images, 404 and redirects for <old URLs or "the current site">,
 UTM and honeypot on forms, analytics after consent, then a Lighthouse and accessibility pass.
 ```

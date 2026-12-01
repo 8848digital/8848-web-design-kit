@@ -1,9 +1,9 @@
 ---
-name: design-system-first
+name: design-to-web
 description: Workflow for designing any website or web page in Claude Design, built system-first, then turning it into React components in the 8848-web-fe-monorepo (@app/core tokens, @app/ui-web components, apps/web pages). Before any page is drawn, set up the design system (tokens), then atoms, molecules, UI components and sections, and build every page only by composing those sections; the code is built in the same layers and order. Uses one naming convention shared by design and code, so AI can generate the system, the components and the pages from one manifest. Load this any time someone asks to design a website, a landing page, a new page, a component or a section in Claude Design, to add a page to an existing canvas, to refactor a canvas into reusable components, or to build React components from a Claude Design canvas.
 ---
 
-# Skill: Design-System-First (Claude Design)
+# Skill: Design to Web (Claude Design → React / Next.js)
 
 Every web page is built from parts that already exist. You never draw a page directly. You build the system bottom-up, and the page is just a list of sections with their content. The React code is built the same way, in the same order, with the same names.
 

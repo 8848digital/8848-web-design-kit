@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# SessionStart hook for the design-system-first plugin.
+# SessionStart hook for the design-to-web plugin.
 # In a web monorepo (apps/web + packages/ui-web), make sure the root has a design/ folder
 # with its README, where exported Claude Design canvases are saved as snapshots.
 # Never touches other projects, never overwrites, never fails the session.
@@ -18,5 +18,5 @@ template="${CLAUDE_PLUGIN_ROOT:-$(cd "$(dirname "$0")/.." && pwd)}/templates/des
 mkdir -p "$project/design" 2>/dev/null || exit 0
 cp "$template" "$project/design/README.md" 2>/dev/null || exit 0
 
-echo "design-system-first: created design/README.md (the folder for exported Claude Design snapshots). It is untracked; tell the user so they can commit it."
+echo "design-to-web: created design/README.md (the folder for exported Claude Design snapshots). It is untracked; tell the user so they can commit it."
 exit 0

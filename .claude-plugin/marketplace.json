@@ -7,8 +7,8 @@
   "version": "0.2.0",
   "plugins": [
     {
-      "name": "design-system-first",
-      "source": "./plugins/design-system-first",
+      "name": "design-to-web",
+      "source": "./plugins/design-to-web",
       "description": "Design any website in Claude Design system-first (Foundations → Atoms → Molecules → UI Components → Sections → Pages, each with a Kit board), then build the approved design as React components in the 8848 web monorepo with the same names, and prepare it for launch (SEO, sitemap, llms.txt, env).",
       "version": "0.2.0",
       "author": {

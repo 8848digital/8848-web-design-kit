@@ -8,7 +8,7 @@
 
 ## Design source
 
-Pages here are built from approved Claude Design canvases with the `design-system-first` skill (plugin `design-system-first@8848-web-design-kit`). Start code only after the designer has said the design is final. Read the design from the canvas link, or from a snapshot in `design/<site>/project/` at the monorepo root.
+Pages here are built from approved Claude Design canvases with the `design-to-web` skill (plugin `design-to-web@8848-web-design-kit`). Start code only after the designer has said the design is final. Read the design from the canvas link, or from a snapshot in `design/<site>/project/` at the monorepo root.
 
 ## Environment
 
