@@ -9,7 +9,7 @@ For developers. Starts only after the designer has said **"The design is final."
    ```json
    {
      "extraKnownMarketplaces": { "8848-web-design-kit": { "source": { "source": "github", "repo": "8848digital/8848-web-design-kit" } } },
-     "enabledPlugins": { "design-system-first@8848-web-design-kit": true }
+     "enabledPlugins": { "design-to-web@8848-web-design-kit": true }
    }
    ```
 3. **Project mode:** create `apps/web/CLAUDE.md` declaring the mode at the top (`web-only` for the marketing site, `web+native` if a native twin is planned).
@@ -26,9 +26,10 @@ For developers. Starts only after the designer has said **"The design is final."
      ```bash
      pnpm --filter @app/ui-web add react-hook-form @hookform/resolvers zod
      ```
-5. **Environment:** Claude creates or extends `apps/web/.env.example` (site URL, environment, analytics, captcha, plus the existing API base URL), each with a comment. Copy it to `apps/web/.env` and fill in the real values yourself; set the same variables on the hosting provider. Staging and preview deployments use `NEXT_PUBLIC_SITE_ENV=staging` so search engines skip them.
-6. **Tokens:** fill `packages/core/src/tokens/index.ts` with the brand values (through the dev kit's `design-system-setup` skill), keeping the template's shape.
-7. **Test once:** in a fresh Claude Code session, ask it to build one page from a canvas link using only the skill, and check names, layers and checks come out right.
+5. **Design snapshots folder:** the plugin creates `design/README.md` at the monorepo root the first time a Claude Code session opens there (only in projects with `apps/web` and `packages/ui-web`). Commit it once; exported canvases go in `design/<site>/project/`.
+6. **Environment:** Claude creates or extends `apps/web/.env.example` (site URL, environment, analytics, captcha, plus the existing API base URL), each with a comment. Copy it to `apps/web/.env` and fill in the real values yourself; set the same variables on the hosting provider. Staging and preview deployments use `NEXT_PUBLIC_SITE_ENV=staging` so search engines skip them.
+7. **Tokens:** fill `packages/core/src/tokens/index.ts` with the brand values (through the dev kit's `design-system-setup` skill), keeping the template's shape.
+8. **Test once:** in a fresh Claude Code session, ask it to build one page from a canvas link using only the skill, and check names, layers and checks come out right.
 
 ## For each approved design (developer)
 

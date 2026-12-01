@@ -1,9 +1,9 @@
 ---
-name: design-system-first
+name: design-to-web
 description: Workflow for designing any website or web page in Claude Design, built system-first, then turning it into React components in the 8848-web-fe-monorepo (@app/core tokens, @app/ui-web components, apps/web pages). Before any page is drawn, set up the design system (tokens), then atoms, molecules, UI components and sections, and build every page only by composing those sections; the code is built in the same layers and order. Uses one naming convention shared by design and code, so AI can generate the system, the components and the pages from one manifest. Load this any time someone asks to design a website, a landing page, a new page, a component or a section in Claude Design, to add a page to an existing canvas, to refactor a canvas into reusable components, or to build React components from a Claude Design canvas.
 ---
 
-# Skill: Design-System-First (Claude Design)
+# Skill: Design to Web (Claude Design → React / Next.js)
 
 Every web page is built from parts that already exist. You never draw a page directly. You build the system bottom-up, and the page is just a list of sections with their content. The React code is built the same way, in the same order, with the same names.
 
@@ -90,7 +90,7 @@ One canvas page per layer, then one per sitemap group:
 `Foundations` · `Atoms` · `Molecules` · `UI Components` · `Sections` · then `Pages – <Group>` for each group. Kit boards come first on their layer page. Details: [`claude-design-mechanics.md`](references/claude-design-mechanics.md#canvas-layout).
 
 ### Step 8: React components (8848-web-fe-monorepo)
-**Only after the user says the design is final.** Show the canvas, wait for the approval, then start the code. Read the design from the canvas link (its `.dc.html` boards, `canvas.json` and token files), or from a snapshot in `design/<site>/project/` when the link can't be read (found by itself when no link is given): see [Reading the design](references/react-components.md#reading-the-design). Then build the code in the same layers and order, following [`react-components.md`](references/react-components.md):
+**Only after the user says the design is final.** Show the canvas, wait for the approval, then start the code. Read the design from the canvas link (its `.dc.html` boards, `canvas.json` and token files), or from a snapshot in `design/<site>/project/` when the link can't be read (found by itself when no link is given; the root `design/` folder and its README are created by the plugin when missing): see [Reading the design](references/react-components.md#reading-the-design). Then build the code in the same layers and order, following [`react-components.md`](references/react-components.md):
 1. Tokens → `packages/core/src/tokens/index.ts` (via the dev kit's `design-system-setup` skill).
 2. Shared item types → `packages/core/src/types/`.
 3. Atoms, molecules, UI components, sections → `packages/ui-web/src/components/<Name>/`, one at a time from their Kit boards (via the dev kit's `web-component` skill), stamped `// design: <artboard link>`.
